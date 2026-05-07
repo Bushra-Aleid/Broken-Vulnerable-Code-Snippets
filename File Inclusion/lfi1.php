@@ -8,5 +8,17 @@
 </form>
 
 <?php
-include($_GET["page"]);
+$allowed_pages = [
+    'home' => 'pages/home.php',
+    'about' => 'pages/about.php',
+    'contact' => 'pages/contact.php',
+];
+
+$page = $_GET["page"] ?? '';
+
+if (isset($allowed_pages[$page])) {
+    include($allowed_pages[$page]);
+} else {
+    echo "Page not found.";
+}
 ?>
